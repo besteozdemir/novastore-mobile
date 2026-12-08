@@ -1,32 +1,113 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+import 'dart:async';
 
-import 'package:flutter_test/flutter_test.dart';
 // The course uses SDK-only dependencies, so keep the SDK Material API.
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-
-import 'package:novastore_mobile/main.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:novastore_mobile/models/product.dart';
+import 'package:novastore_mobile/screens/catalog_screen.dart';
+import 'package:novastore_mobile/services/product_catalog.dart';
+import 'package:novastore_mobile/theme/catalog_theme.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  late List<Product> products;
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  setUpAll(() async {
+    products = await loadProducts();
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  Future<void> openCatalog(
+    WidgetTester tester,
+    Future<List<Product>> Function() loader, {
+    Size size = const Size(393, 851),
+    TextScaler textScaler = TextScaler.noScaling,
+  }) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = size;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildCatalogTheme(),
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(textScaler: textScaler),
+          child: child!,
+        ),
+        home: CatalogScreen(productLoader: loader),
+      ),
+    );
+  }
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  testWidgets('Search and selection work together, including empty results', (
+    tester,
+  ) async {
+    await openCatalog(tester, () async => products);
+    await tester.pumpAndSettle();
+
+    expect(find.text('NovaStore'), findsOneWidget);
+    expect(find.text('12 ürün'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Giyim'));
+    await tester.pumpAndSettle();
+    expect(find.text('3 ürün'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'kablosuz');
+    await tester.pumpAndSettle();
+    expect(find.text('Aramanıza uygun ürün bulunamadı.'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Elektronik'));
+    await tester.pumpAndSettle();
+    expect(find.text('2 ürün'), findsOneWidget);
+    expect(find.text('Kablosuz Klavye'), findsOneWidget);
+    expect(find.text('Kablosuz Mouse'), findsOneWidget);
+    expect(find.text('Bluetooth Kulaklık'), findsNothing);
+
+    await tester.tap(find.byTooltip('Aramayı temizle'));
+    await tester.pumpAndSettle();
+    expect(find.text('3 ürün'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Catalog reports a failed load and retries', (tester) async {
+    final firstLoad = Completer<List<Product>>();
+    var attempts = 0;
+    await openCatalog(tester, () {
+      attempts++;
+      return attempts == 1 ? firstLoad.future : Future.value(products);
+    });
+
+    expect(find.text('Ürünler yükleniyor…'), findsOneWidget);
+    firstLoad.completeError(const FormatException('Invalid test JSON'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ürünler yüklenemedi.'), findsOneWidget);
+
+    await tester.tap(find.text('Tekrar dene'));
+    await tester.pumpAndSettle();
+    expect(find.text('12 ürün'), findsOneWidget);
+    expect(attempts, 2);
+  });
+
+  testWidgets('Two-column grid fits a narrow screen with enlarged text', (
+    tester,
+  ) async {
+    await openCatalog(
+      tester,
+      () async => products,
+      size: const Size(320, 640),
+      textScaler: TextScaler.linear(1.5),
+    );
+    await tester.pumpAndSettle();
+
+    final grid = tester.widget<GridView>(find.byType(GridView));
+    final delegate =
+        grid.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount;
+    expect(delegate.crossAxisCount, 2);
+    await tester.scrollUntilVisible(
+      find.text('Masa Lambası'),
+      270,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Masa Lambası'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }

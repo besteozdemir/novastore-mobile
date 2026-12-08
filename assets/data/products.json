@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "name": "Kablosuz Klavye",
+    "category": "Elektronik",
+    "price": 750,
+    "stock": 15,
+    "description": "Kompakt tasarımı ve sessiz tuşlarıyla günlük kullanım için kablosuz klavye.",
+    "imagePath": "assets/images/keyboard.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Kablosuz Mouse",
+    "category": "Elektronik",
+    "price": 350,
+    "stock": 35,
+    "description": "Rahat tutuşu ve hassas imleç kontrolüyle kablosuz fare.",
+    "imagePath": "assets/images/mouse.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Bluetooth Kulaklık",
+    "category": "Elektronik",
+    "price": 1200,
+    "stock": 8,
+    "description": "Yumuşak kulak pedleri olan, Bluetooth bağlantılı kulak üstü kulaklık.",
+    "imagePath": "assets/images/headphones.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Tişört",
+    "category": "Giyim",
+    "price": 300,
+    "stock": 50,
+    "description": "Günlük kombinlere uygun, yumuşak pamuklu bisiklet yaka tişört.",
+    "imagePath": "assets/images/tshirt.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Sweatshirt",
+    "category": "Giyim",
+    "price": 650,
+    "stock": 12,
+    "description": "Serin günler için yumuşak iç yüzeyli, rahat kesim sweatshirt.",
+    "imagePath": "assets/images/sweatshirt.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Kot Pantolon",
+    "category": "Giyim",
+    "price": 900,
+    "stock": 25,
+    "description": "Klasik düz kesimli ve beş cepli mavi kot pantolon.",
+    "imagePath": "assets/images/jeans.jpg"
+  },
+  {
+    "id": 7,
+    "name": "Roman",
+    "category": "Kitap",
+    "price": 180,
+    "stock": 40,
+    "description": "Küçük bir sahil kasabasında geçen, dostluk üzerine bir roman.",
+    "imagePath": "assets/images/novel.jpg"
+  },
+  {
+    "id": 8,
+    "name": "SQL Eğitim Kitabı",
+    "category": "Kitap",
+    "price": 420,
+    "stock": 18,
+    "description": "SQL sorgularını örnekler ve alıştırmalarla anlatan başlangıç kitabı.",
+    "imagePath": "assets/images/sql-book.jpg"
+  },
+  {
+    "id": 9,
+    "name": "Yüz Kremi",
+    "category": "Kozmetik",
+    "price": 250,
+    "stock": 22,
+    "description": "Günlük cilt bakımı için hafif dokulu nemlendirici yüz kremi.",
+    "imagePath": "assets/images/face-cream.jpg"
+  },
+  {
+    "id": 10,
+    "name": "Şampuan",
+    "category": "Kozmetik",
+    "price": 150,
+    "stock": 10,
+    "description": "Saçları günlük olarak temizlemek için hafif kokulu şampuan.",
+    "imagePath": "assets/images/shampoo.jpg"
+  },
+  {
+    "id": 11,
+    "name": "Seramik Kupa",
+    "category": "Ev ve Yaşam",
+    "price": 120,
+    "stock": 30,
+    "description": "Sıcak içecekler için benekli yüzeye ve yuvarlak kulpa sahip seramik kupa.",
+    "imagePath": "assets/images/mug.jpg"
+  },
+  {
+    "id": 12,
+    "name": "Masa Lambası",
+    "category": "Ev ve Yaşam",
+    "price": 550,
+    "stock": 6,
+    "description": "Kavisli başlığıyla çalışma köşesine yumuşak ışık veren masa lambası.",
+    "imagePath": "assets/images/lamp.jpg"
+  }
+]
