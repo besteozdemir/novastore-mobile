@@ -8,6 +8,7 @@ import 'package:novastore_mobile/models/product.dart';
 import 'package:novastore_mobile/screens/catalog_screen.dart';
 import 'package:novastore_mobile/services/product_catalog.dart';
 import 'package:novastore_mobile/theme/catalog_theme.dart';
+import 'package:novastore_mobile/widgets/cart_scope.dart';
 
 void main() {
   late List<Product> products;
@@ -27,13 +28,15 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(
-      MaterialApp(
-        theme: buildCatalogTheme(),
-        builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(context).copyWith(textScaler: textScaler),
-          child: child!,
+      CartProvider(
+        child: MaterialApp(
+          theme: buildCatalogTheme(),
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(textScaler: textScaler),
+            child: child!,
+          ),
+          home: CatalogScreen(productLoader: loader),
         ),
-        home: CatalogScreen(productLoader: loader),
       ),
     );
   }

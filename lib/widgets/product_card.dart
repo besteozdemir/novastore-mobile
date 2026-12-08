@@ -4,9 +4,10 @@ import 'package:flutter/material.dart';
 
 import '../models/product.dart';
 import '../theme/catalog_theme.dart';
+import '../utils/format_price.dart';
 
 class ProductCard extends StatelessWidget {
-  const ProductCard({super.key, required this.product});
+  const ProductCard({super.key, required this.product, required this.onTap});
 
   static const _detailsPadding = EdgeInsets.fromLTRB(11, 8, 11, 10);
   static const _categoryGap = 3.0;
@@ -28,6 +29,7 @@ class ProductCard extends StatelessWidget {
   );
 
   final Product product;
+  final VoidCallback onTap;
 
   static double gridExtent(
     BuildContext context,
@@ -52,7 +54,7 @@ class ProductCard extends StatelessWidget {
       final textHeight =
           heightOf(product.category, _categoryStyle) +
           heightOf(product.name, _nameStyle) +
-          heightOf(_formatPrice(product.price), _priceStyle);
+          heightOf(formatPrice(product.price), _priceStyle);
       if (textHeight > maxTextHeight) maxTextHeight = textHeight;
     }
     painter.dispose();
@@ -77,51 +79,44 @@ class ProductCard extends StatelessWidget {
         side: const BorderSide(color: Color(0xFFE5E9E1)),
       ),
       clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          AspectRatio(
-            aspectRatio: 1,
-            child: Image.asset(
-              product.imagePath,
-              fit: BoxFit.cover,
-              excludeFromSemantics: true,
-            ),
-          ),
-          Expanded(
-            child: Padding(
-              padding: _detailsPadding,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    product.category,
-                    style: baseStyle.merge(_categoryStyle),
-                  ),
-                  const SizedBox(height: _categoryGap),
-                  Text(product.name, style: baseStyle.merge(_nameStyle)),
-                  const Spacer(),
-                  const SizedBox(height: _priceGap),
-                  Text(
-                    _formatPrice(product.price),
-                    style: baseStyle.merge(_priceStyle),
-                  ),
-                ],
+      child: InkWell(
+        onTap: onTap,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            AspectRatio(
+              aspectRatio: 1,
+              child: Image.asset(
+                product.imagePath,
+                fit: BoxFit.cover,
+                excludeFromSemantics: true,
               ),
             ),
-          ),
-        ],
+            Expanded(
+              child: Padding(
+                padding: _detailsPadding,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      product.category,
+                      style: baseStyle.merge(_categoryStyle),
+                    ),
+                    const SizedBox(height: _categoryGap),
+                    Text(product.name, style: baseStyle.merge(_nameStyle)),
+                    const Spacer(),
+                    const SizedBox(height: _priceGap),
+                    Text(
+                      formatPrice(product.price),
+                      style: baseStyle.merge(_priceStyle),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
-}
-
-String _formatPrice(double price) {
-  final parts = price.toStringAsFixed(2).split('.');
-  final lira = parts.first.replaceAllMapped(
-    RegExp(r'\B(?=(\d{3})+(?!\d))'),
-    (_) => '.',
-  );
-  final fraction = parts.last == '00' ? '' : ',${parts.last}';
-  return '$lira$fraction TL';
 }
