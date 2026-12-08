@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'screens/catalog_screen.dart';
 import 'theme/catalog_theme.dart';
+import 'widgets/cart_scope.dart';
 
 void main() => runApp(const NovaStoreApp());
 
@@ -12,11 +13,13 @@ class NovaStoreApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'NovaStore',
-      debugShowCheckedModeBanner: false,
-      theme: buildCatalogTheme(),
-      home: const CatalogScreen(),
+    return CartProvider(
+      child: MaterialApp(
+        title: 'NovaStore',
+        debugShowCheckedModeBanner: false,
+        theme: buildCatalogTheme(),
+        home: const CatalogScreen(),
+      ),
     );
   }
 }

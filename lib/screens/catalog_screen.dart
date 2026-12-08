@@ -5,8 +5,10 @@ import 'package:flutter/material.dart';
 import '../models/product.dart';
 import '../services/product_catalog.dart';
 import '../theme/catalog_theme.dart';
+import '../widgets/cart_button.dart';
 import '../widgets/catalog_banner.dart';
 import '../widgets/product_card.dart';
+import 'product_detail_screen.dart';
 
 class CatalogScreen extends StatefulWidget {
   const CatalogScreen({super.key, this.productLoader = loadProducts});
@@ -42,6 +44,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 18,
+        actions: const [CartButton(), SizedBox(width: 8)],
         title: const Text(
           'NovaStore',
           style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800),
@@ -184,8 +187,10 @@ class _CatalogScreenState extends State<CatalogScreen> {
                                   ),
                                 ),
                             itemCount: visible.length,
-                            itemBuilder: (context, index) =>
-                                ProductCard(product: visible[index]),
+                            itemBuilder: (context, index) => ProductCard(
+                              product: visible[index],
+                              onTap: () => _openProduct(visible[index]),
+                            ),
                           );
                         },
                       ),
@@ -195,6 +200,17 @@ class _CatalogScreenState extends State<CatalogScreen> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  void _openProduct(Product product) {
+    FocusManager.instance.primaryFocus?.unfocus();
+    Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        settings: RouteSettings(arguments: product),
+        builder: (_) => const ProductDetailScreen(),
       ),
     );
   }
